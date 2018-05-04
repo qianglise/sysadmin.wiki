@@ -8,4 +8,34 @@ systemctl reload sshd
 Disable your ability to log in through SSH using account passwords:
 /etc/ssh/sshd_config
 PasswordAuthentication no
-sudo service sshd restart
+sudo service sshd restart  
+On Ubuntu or Debian  sudo service ssh restart
+
+
+
+The first one is to install all available updates with yum.
+yum update
+
+yum install nano vim
+CentOS 7.3 minimal don't come pre-installed with the ifconfig command we will install it as follows:
+yum install net-tools
+
+Adjust the file /etc/hosts as follows:
+nano /etc/hosts
+
+Make the values like this:
+127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
+192.168.1.100   server1.example.com     server1
+
+::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
+    
+
+
+
+
+
+
+4. Update or Upgrade CentOS Minimal Install
+This will not install any new packages other than updating and installing the latest version of installed packages and security updates. Moreover Update and Upgrade are pretty same except the fact that Upgrade = Update + enable obsoletes processing during updates.
+
+# yum update && yum upgrade
