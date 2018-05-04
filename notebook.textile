@@ -39,3 +39,35 @@ Make the values like this:
 This will not install any new packages other than updating and installing the latest version of installed packages and security updates. Moreover Update and Upgrade are pretty same except the fact that Upgrade = Update + enable obsoletes processing during updates.
 
 # yum update && yum upgrade
+
+
+6. Install Apache HTTP Server
+No matter for what purpose you will be using the server, in most of the cases you need a HTTP server to run websites, multimedia, client side script and many other things.
+
+# yum install httpd
+If you would like to change default port (80) of Apache HTTP Server to any other port. You need to edit the configuration file ‘/etc/httpd/conf/httpd.conf‘ and search for the line that starts typically like:
+
+LISTEN 80 
+Change port number ‘80‘ to any other port (say 3221), save and exit.
+
+Add the port you just opened for Apache through firewall and then reload firewall.
+
+Allow service http through firewall (Permanent).
+
+# firewall-cmd --add-service=http
+Allow port 3221 through firewall (Permanent).
+
+# firewall-cmd -permanent -add-port=3221/tcp
+Reload firewall.
+
+# firewall-cmd --reload
+After making all above things, now it’s time to restart Apache HTTP server, so that the new port number is taken into effect.
+
+# systemctl restart httpd.service
+Now add the Apache service to system-wide to start automatically when system boots.
+
+# systemctl start httpd.service
+# systemctl enable httpd.service
+Now verify the Apache HTTP Server by using links command line tool as shown in the below screen.
+
+# links 127.0.0.1
